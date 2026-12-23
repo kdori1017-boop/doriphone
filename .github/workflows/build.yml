@@ -16,9 +16,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.8
+      - name: Unzip sources
+        run: unzip -q doriphone.zip
       - name: Build
+        working-directory: doriphone
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: doriphone
-          path: build/libs/*.jar
+          path: doriphone/build/libs/*.jar
